@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d47a1">
+  <meta name="description" content="Каталог автозапчастей — АвтоДеталь Омск.">
+  <title>Каталог — АвтоДеталь Омск</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230d47a1'/%3E%3C/svg%3E"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo"><span class="logo-mark">АД</span><span class="logo-text">АвтоДеталь Омск</span></a>
+      <nav class="nav" aria-label="Главное меню">
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu">Меню</button>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="catalog.html" class="active">Каталог</a></li>
+          <li><a href="about.html">О компании</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+      <button class="cart-button" id="cartButton" aria-haspopup="dialog" aria-controls="cartModal">Корзина</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Каталог</h1>
+
+    <div class="catalog-layout">
+      <aside class="filters" aria-label="Фильтры">
+        <h2 class="h4">Фильтры</h2>
+        <div class="filter-group">
+          <label for="q">Поиск по названию</label>
+          <input type="search" id="q" placeholder="Например, колодки">
+        </div>
+        <div class="filter-group">
+          <label for="brand">Бренд</label>
+          <select id="brand">
+            <option value="">Любой</option>
+            <option>Original</option>
+            <option>Bosch</option>
+            <option>NGK</option>
+            <option>SKF</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="price">Цена до, ₽</label>
+          <input type="number" id="price" min="0" step="1000" placeholder="10000">
+        </div>
+        <button class="button">Применить</button>
+      </aside>
+
+      <section class="product-grid full">
+        <h2 class="sr-only">Список товаров</h2>
+        <div id="brakes" class="anchor-spacer"></div>
+        <article class="product-tile">
+          <img class="product-thumb" alt="Колодки тормозные" src="https://avatars.mds.yandex.net/i?id=fe4fdf1ecabbc154481923a490416d6e18ed82c0-4935185-images-thumbs&n=13" />
+          <div class="product-tile-head">
+            <span class="badge">Новинка</span>
+          </div>
+          <h3>Колодки тормозные, комплект</h3>
+          <p class="muted">Bosch | Арт. BP1234</p>
+          <div class="price-row">
+            <div class="price">3 490 ₽</div>
+            <button class="button small" data-add-to-cart>В корзину</button>
+          </div>
+        </article>
+        <article class="product-tile">
+          <img class="product-thumb" alt="Диск тормозной" src="https://avatars.mds.yandex.net/i?id=115a16c797c83e547e4b1ce3cb5ff37c_l-8182507-images-thumbs&n=13" />
+          <h3>Диск тормозной передний</h3>
+          <p class="muted">Original | Арт. DR5678</p>
+          <div class="price-row">
+            <div class="price">4 200 ₽</div>
+            <button class="button small" data-add-to-cart>В корзину</button>
+          </div>
+        </article>
+
+        <div id="filters" class="anchor-spacer"></div>
+        <article class="product-tile">
+          <img class="product-thumb" alt="Фильтр масляный" src="https://avatars.mds.yandex.net/get-mpic/12390410/2a0000018dc56d6cc1e3ebd582c1ec860c58/orig" />
+          <h3>Фильтр масляный</h3>
+          <p class="muted">Original | Арт. OF-001</p>
+          <div class="price-row">
+            <div class="price">650 ₽</div>
+            <button class="button small" data-add-to-cart>В корзину</button>
+          </div>
+        </article>
+        <article class="product-tile">
+          <img class="product-thumb" alt="Фильтр воздушный" src="https://bi-bi.ru/medias/sys_master/images/images/hb3/h96/9139450609694.jpg" />
+          <h3>Фильтр воздушный</h3>
+          <p class="muted">Bosch | Арт. AF-202</p>
+          <div class="price-row">
+            <div class="price">780 ₽</div>
+            <button class="button small" data-add-to-cart>В корзину</button>
+          </div>
+        </article>
+
+        <div id="suspension" class="anchor-spacer"></div>
+        <article class="product-tile">
+          <img class="product-thumb" alt="Амортизатор" src="https://avatars.mds.yandex.net/get-mpic/4012150/img_id167308937091797315.jpeg/orig" />
+          <h3>Амортизатор передний</h3>
+          <p class="muted">SKF | Арт. SH-11</p>
+          <div class="price-row">
+            <div class="price">6 900 ₽</div>
+            <button class="button small" data-add-to-cart>В корзину</button>
+          </div>
+        </article>
+        <article class="product-tile">
+          <img class="product-thumb" alt="Сайлентблок" src="https://avatars.mds.yandex.net/i?id=db83f4cc90fbacb70be15dc324b2c494_l-9152477-images-thumbs&n=13" />
+          <h3>Сайлентблок рычага</h3>
+          <p class="muted">Original | Арт. SB-07</p>
+          <div class="price-row">
+            <div class="price">1 050 ₽</div>
+            <button class="button small" data-add-to-cart>В корзину</button>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="logo mini"><span class="logo-mark">АД</span><span class="logo-text">АвтоДеталь Омск</span></div>
+        <p class="muted">© <span id="year"></span> АвтоДеталь Омск.</p>
+      </div>
+      <nav aria-label="Доп. меню">
+        <ul class="footer-menu">
+          <li><a href="catalog.html" class="active">Каталог</a></li>
+          <li><a href="about.html">О компании</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="modal" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-dialog">
+      <header class="modal-header">
+        <h3 id="cartTitle">Корзина</h3>
+        <button class="icon-button" data-close aria-label="Закрыть">✕</button>
+      </header>
+      <div class="modal-body">
+        <p>Корзина пуста. Добавьте товары.</p>
+      </div>
+      <footer class="modal-footer">
+        <a class="button primary" href="#">Оформить</a>
+      </footer>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+

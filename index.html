@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d47a1">
+  <meta name="description" content="АвтоДеталь Омск — магазин автозапчастей. Быстрая доставка, большой ассортимент, консультации экспертов.">
+  <title>АвтоДеталь Омск — Магазин автозапчастей</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230d47a1'/%3E%3Cpath d='M20 55a30 30 0 0 1 60 0v10H20z' fill='%23fff'/%3E%3Ccircle cx='35' cy='70' r='8' fill='%230d47a1'/%3E%3Ccircle cx='65' cy='70' r='8' fill='%230d47a1'/%3E%3C/svg%3E"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="АвтоДеталь Омск">
+        <span class="logo-mark">АД</span>
+        <span class="logo-text">АвтоДеталь Омск</span>
+      </a>
+      <nav class="nav" aria-label="Главное меню">
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu">Меню</button>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" class="active">Главная</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="about.html">О компании</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+      <button class="cart-button" id="cartButton" aria-haspopup="dialog" aria-controls="cartModal">Корзина</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1>АвтоДеталь Омск</h1>
+          <p>Надёжные автозапчасти для легковых и коммерческих авто. Оригинал и качественные аналоги с гарантией.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="catalog.html">Перейти в каталог</a>
+            <a class="button" href="contacts.html">Связаться с нами</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="container grid-3">
+        <article class="card">
+          <h3>Большой ассортимент</h3>
+          <p>Более 25 000 позиций в наличии и под заказ для популярных марок.</p>
+        </article>
+        <article class="card">
+          <h3>Быстрая доставка</h3>
+          <p>Доставка по Омску от 2 часов. Отправка по РФ — день в день.</p>
+        </article>
+        <article class="card">
+          <h3>Экспертная поддержка</h3>
+          <p>Подберём запчасти по VIN и проконсультируем по совместимости.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="products">
+      <div class="container">
+        <div class="section-head">
+          <h2>Популярные категории</h2>
+          <a href="catalog.html" class="link">Весь каталог →</a>
+        </div>
+        <div class="product-grid">
+          <a class="product-card" href="catalog.html#brakes">
+            <span class="product-name">Тормозная система</span>
+            <span class="product-note">Колодки, диски, суппорты</span>
+          </a>
+          <a class="product-card" href="catalog.html#filters">
+            <span class="product-name">Фильтры</span>
+            <span class="product-note">Масляные, воздушные, салонные</span>
+          </a>
+          <a class="product-card" href="catalog.html#suspension">
+            <span class="product-name">Подвеска</span>
+            <span class="product-note">Амортизаторы, рычаги, втулки</span>
+          </a>
+          <a class="product-card" href="catalog.html#engine">
+            <span class="product-name">Двигатель</span>
+            <span class="product-note">Ремни, ролики, прокладки</span>
+          </a>
+          <a class="product-card" href="catalog.html#electrics">
+            <span class="product-name">Электрика</span>
+            <span class="product-note">Аккумуляторы, лампы, датчики</span>
+          </a>
+          <a class="product-card" href="catalog.html#oils">
+            <span class="product-name">Масла и автохимия</span>
+            <span class="product-note">Моторные масла, присадки</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="logo mini"><span class="logo-mark">АД</span><span class="logo-text">АвтоДеталь Омск</span></div>
+        <p class="muted">© <span id="year"></span> АвтоДеталь Омск. Все права защищены.</p>
+      </div>
+      <nav aria-label="Доп. меню">
+        <ul class="footer-menu">
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="about.html">О компании</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="modal" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-dialog">
+      <header class="modal-header">
+        <h3 id="cartTitle">Корзина</h3>
+        <button class="icon-button" data-close aria-label="Закрыть">✕</button>
+      </header>
+      <div class="modal-body">
+        <p>Корзина пуста. Перейдите в каталог, чтобы добавить товары.</p>
+      </div>
+      <footer class="modal-footer">
+        <a class="button primary" href="catalog.html">В каталог</a>
+      </footer>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d47a1">
+  <meta name="description" content="Контакты АвтоДеталь Омск: адрес, телефон, форма обратной связи.">
+  <title>Контакты — АвтоДеталь Омск</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230d47a1'/%3E%3C/svg%3E"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo"><span class="logo-mark">АД</span><span class="logo-text">АвтоДеталь Омск</span></a>
+      <nav class="nav" aria-label="Главное меню">
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu">Меню</button>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="about.html">О компании</a></li>
+          <li><a href="contacts.html" class="active">Контакты</a></li>
+        </ul>
+      </nav>
+      <button class="cart-button" id="cartButton" aria-haspopup="dialog" aria-controls="cartModal">Корзина</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Контакты</h1>
+    <div class="contact-layout">
+      <section>
+        <h2 class="h4">Связаться с нами</h2>
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-row">
+            <label for="name">Имя</label>
+            <input id="name" name="name" required placeholder="Ваше имя">
+            <span class="error" data-error-for="name"></span>
+          </div>
+          <div class="form-row">
+            <label for="phone">Телефон</label>
+            <input id="phone" name="phone" required placeholder="+7 (___) ___-__-__">
+            <span class="error" data-error-for="phone"></span>
+          </div>
+          <div class="form-row">
+            <label for="message">Сообщение</label>
+            <textarea id="message" name="message" rows="4" placeholder="Опишите, что нужно подобрать"></textarea>
+          </div>
+          <button class="button primary" type="submit">Отправить</button>
+          <p class="muted small" id="formNote"></p>
+        </form>
+      </section>
+      <aside>
+        <h2 class="h4">Наши данные</h2>
+        <ul class="contact-list">
+          <li><strong>Телефон:</strong> <a href="tel:+73812555555">+7 (3812) 555‑555</a></li>
+          <li><strong>Email:</strong> <a href="mailto:info@autodetal-omsk.ru">info@autodetal-omsk.ru</a></li>
+          <li><strong>Адрес:</strong> Омск, ул. Примерная, 10</li>
+          <li><strong>Часы:</strong> Пн–Сб 9:00–19:00</li>
+        </ul>
+        <div class="map-placeholder" role="region" aria-label="Карта: Омск, ул. Примерная, 10">
+          <div id="yamap" style="width:100%;height:100%"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="logo mini"><span class="logo-mark">АД</span><span class="logo-text">АвтоДеталь Омск</span></div>
+        <p class="muted">© <span id="year"></span> АвтоДеталь Омск.</p>
+      </div>
+      <nav aria-label="Доп. меню">
+        <ul class="footer-menu">
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="about.html">О компании</a></li>
+          <li><a href="contacts.html" class="active">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="modal" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-dialog">
+      <header class="modal-header">
+        <h3 id="cartTitle">Корзина</h3>
+        <button class="icon-button" data-close aria-label="Закрыть">✕</button>
+      </header>
+      <div class="modal-body">
+        <p>Корзина пуста.</p>
+      </div>
+      <footer class="modal-footer">
+        <a class="button primary" href="catalog.html">В каталог</a>
+      </footer>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU" defer></script>
+  <script>
+    (function(){
+      const init = function(){
+        const address = 'Омск, ул. Примерная, 10';
+        const map = new ymaps.Map('yamap', { center: [54.9893, 73.3682], zoom: 14, controls: ['zoomControl'] });
+        ymaps.geocode(address, { results: 1 }).then(function(res){
+          const first = res.geoObjects.get(0);
+          if (!first) return;
+          const coords = first.geometry.getCoordinates();
+          map.setCenter(coords, 17);
+          const placemark = new ymaps.Placemark(coords, { balloonContent: address }, { preset: 'islands#redIcon' });
+          map.geoObjects.add(placemark);
+        });
+      };
+      if (window.ymaps) {
+        ymaps.ready(init);
+      } else {
+        window.addEventListener('load', function(){
+          if (window.ymaps) ymaps.ready(init);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
+
+

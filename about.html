@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d47a1">
+  <meta name="description" content="О компании АвтоДеталь Омск — магазин автозапчастей.">
+  <title>О компании — АвтоДеталь Омск</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230d47a1'/%3E%3C/svg%3E"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo"><span class="logo-mark">АД</span><span class="logo-text">АвтоДеталь Омск</span></a>
+      <nav class="nav" aria-label="Главное меню">
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu">Меню</button>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="about.html" class="active">О компании</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+      <button class="cart-button" id="cartButton" aria-haspopup="dialog" aria-controls="cartModal">Корзина</button>
+    </div>
+  </header>
+
+  <main class="container narrow">
+    <h1>О компании</h1>
+    <p>«АвтоДеталь Омск» — розничный и оптовый магазин автозапчастей. Мы работаем с 2014 года и поставляем качественные комплектующие для иномарок и отечественных автомобилей. Подберём детали по VIN, предложим оригинальные позиции и надёжные аналоги.</p>
+
+    <div class="grid-3 cards">
+      <article class="card">
+        <h3>Собственные склады</h3>
+        <p>Поддерживаем ходовые позиции в наличии. Отправка день в день.</p>
+      </article>
+      <article class="card">
+        <h3>Надёжные бренды</h3>
+        <p>Работаем с официальными поставщиками и проверенными производителями.</p>
+      </article>
+      <article class="card">
+        <h3>Гарантия и возврат</h3>
+        <p>Оформим гарантию на заводской брак. Удобный возврат и обмен.</p>
+      </article>
+    </div>
+
+    <section class="cta">
+      <div class="cta-inner">
+        <h2>Нужна помощь с подбором?</h2>
+        <p>Пришлите VIN — мы предложим варианты и цены.</p>
+        <a class="button primary" href="contacts.html">Связаться</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="logo mini"><span class="logo-mark">АД</span><span class="logo-text">АвтоДеталь Омск</span></div>
+        <p class="muted">© <span id="year"></span> АвтоДеталь Омск.</p>
+      </div>
+      <nav aria-label="Доп. меню">
+        <ul class="footer-menu">
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="about.html" class="active">О компании</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="modal" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-dialog">
+      <header class="modal-header">
+        <h3 id="cartTitle">Корзина</h3>
+        <button class="icon-button" data-close aria-label="Закрыть">✕</button>
+      </header>
+      <div class="modal-body">
+        <p>Корзина пуста.</p>
+      </div>
+      <footer class="modal-footer">
+        <a class="button primary" href="catalog.html">В каталог</a>
+      </footer>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  
+</body>
+</html>
+
+
